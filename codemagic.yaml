@@ -1,0 +1,38 @@
+# Codemagic build for Mochy iOS (unofficial port of Mochy Music, GPL-3.0).
+# Produces an unsigned IPA: sideload it with AltStore, SideStore, Sideloadly or TrollStore.
+workflows:
+  ios-unsigned:
+    name: Mochy iOS (IPA sin firmar)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    triggering:
+      events:
+        - push
+    scripts:
+      - name: Instalar XcodeGen
+        script: brew install xcodegen
+      - name: Generar proyecto
+        script: xcodegen generate
+      - name: Compilar (sin firma)
+        script: |
+          set -o pipefail
+          xcodebuild \
+            -project MochyiOS.xcodeproj \
+            -scheme MochyiOS \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee xcodebuild.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)"
+      - name: Empaquetar IPA
+        script: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/MochyiOS.app Payload/
+          zip -qry Mochy-iOS-unsigned.ipa Payload
+          ls -lh Mochy-iOS-unsigned.ipa
+    artifacts:
+      - Mochy-iOS-unsigned.ipa
+      - xcodebuild.log

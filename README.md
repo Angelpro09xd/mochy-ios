@@ -39,6 +39,8 @@ y el formato que se usó.
 `.github/workflows/build-ipa.yml` compila en un runner macOS y deja `Mochy-iOS-unsigned.ipa` en
 *Actions → (ejecución) → Artifacts*. Si subes una etiqueta `v1.0.0`, lo adjunta también a una Release.
 
+**Con Codemagic:** conecta el repositorio en codemagic.io; `codemagic.yaml` compila el IPA sin firmar y lo deja como artefacto.
+
 **En un Mac:** `./build_ipa.sh` (necesita Xcode 15 o posterior y Homebrew).
 
 El IPA va **sin firmar**. Instálalo con AltStore, SideStore, Sideloadly o TrollStore, que lo firman con tu Apple ID.

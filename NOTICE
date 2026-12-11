@@ -1,0 +1,18 @@
+Mochy for iOS (unofficial port)
+================================
+
+This project is built on top of Mochy Music by realidkroo
+https://github.com/realidkroo/mochy-music — GPL-3.0.
+It is an independent iPhone/iPad port, not the official app.
+
+Upstream credits carried over from Mochy:
+- ViviMusic by vivizzz007 (https://github.com/vivizzz007/vivi-music) — Mochy's base app.
+- Metrolist by Mostafa Alagamy (https://github.com/mostafaalagamy/Metrolist) — base framework.
+- InnertubeX by MetrolistGroup / nyxiereal (https://github.com/MetrolistGroup/innertubex) —
+  YouTube Music client. Sources/Core/PageParser.swift is a Swift translation of its PageParser,
+  and the client identities in Sources/Core/InnerTube.swift come from it.
+- RiMusic / InnerTube by fast4x (https://github.com/fast4x/RiMusic) — original InnerTube wrapper.
+- LRCLIB by tranxuanthang (https://lrclib.net) — synced lyrics.
+
+Licensed under the GNU General Public License v3.0 (see LICENSE). Free, no ads, no paywalls.
+Not affiliated with YouTube, Google, Apple or any other service.
